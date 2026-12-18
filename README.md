@@ -1,12 +1,41 @@
-# React + Vite
+# Fun Facts Journal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A multi-page React app for browsing, searching and saving short "fun fact" articles. It talks to a REST API (`json-server`) to read, create and delete entries.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- List of all entries, plus a detail page for each one
+- Search by title
+- Bookmarks page that lists saved entries
+- Add new entries with a form, and delete entries
+- Client-side routing with React Router, including URL parameters and a 404 page
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+React 19 · React Router 7 · Vite · json-server (mock REST API)
+
+## Running it locally
+
+```bash
+git clone https://github.com/sandroparuna44/mziuri-project-3.git
+cd mziuri-project-3
+npm install
+npm run server   # starts the API on http://localhost:3000
+npm run dev      # in a second terminal: starts the app
+```
+
+## Routes
+
+| Path | Page |
+|---|---|
+| `/entries` | All entries |
+| `/entries/:topicId` | One entry |
+| `/entries/search?q=` | Search results |
+| `/entries/new` | Add an entry |
+| `/bookmarks` | Saved entries |
+
+## What I learned
+
+- Nested routes, URL params and search params in React Router
+- Fetching data from a REST API with GET, POST and DELETE requests
+- Managing loading and empty states
